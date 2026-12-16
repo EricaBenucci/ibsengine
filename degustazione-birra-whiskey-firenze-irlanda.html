@@ -109,10 +109,13 @@
             color: #e0ac4c;
         }
 
-        /* PULSANTE BIGLIETTI REGALO */
-        .gift-button-container {
+        /* PULSANTE BIGLIETTI REGALO + ISTRUZIONI STAMPA */
+        .gift-section-wrapper {
             margin-top: 20px;
-            text-align: left;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            align-items: center;
         }
         .gift-btn {
             display: inline-flex;
@@ -127,11 +130,29 @@
             text-transform: uppercase;
             box-shadow: 0 4px 10px rgba(0,0,0,0.3);
             transition: background-color 0.3s, transform 0.2s;
+            white-space: nowrap;
         }
         .gift-btn:hover {
             background-color: #f5c469;
             transform: scale(1.02);
             opacity: 1;
+        }
+        .print-instructions {
+            color: #e0ac4c;
+            font-size: 0.85em;
+            line-height: 1.45;
+            text-align: left;
+        }
+        .print-instructions-title {
+            font-weight: 700;
+            margin: 0 0 4px 0;
+        }
+        .print-instructions ul {
+            margin: 0;
+            padding-left: 18px;
+        }
+        .print-instructions li {
+            margin-bottom: 2px;
         }
 
         /* PULSANTE SECONDARIO SOLO MOBILE */
@@ -144,13 +165,23 @@
             .main-container { flex-direction: row; align-items: flex-start; }
             .text-column { flex: 1.3; order: 1; }
             .img-column { flex: 1; order: 2; position: sticky; top: 15px; }
+            .gift-section-wrapper {
+                flex-direction: row;
+                align-items: center;
+                gap: 20px;
+            }
         }
 
         /* MOBILE LAYOUT */
         @media screen and (max-width: 899px) {
             h1, .quote { text-align: center; }
             .mobile-buy-bottom { display: block; }
-            .gift-button-container { text-align: center; }
+            .print-instructions {
+                background: rgba(0, 0, 0, 0.45);
+                padding: 10px 14px;
+                border-radius: 8px;
+                max-width: 340px;
+            }
         }
 
         .footer { background: rgba(0, 0, 0, 0.85); text-align: center; padding: 15px; font-size: 0.8em; margin-top: auto; }
@@ -220,17 +251,26 @@
                     <h2 style="color:#e0ac4c; margin-top:20px;">✨ PROGRAMMA DELLA SERATA</h2>
                     <ul class="program-list">
                         <li><i class="fa-solid fa-beer-mug-empty"></i> Degustazione guidata di <strong>quattro</strong> birre irlandesi</li>
-                        <li><i class="fa-solid fa-whiskey-glass"></i> Un <strong>whiseky</strong> irlandese in assaggio per approfondire distillazione e territorio</li>
+                        <li><i class="fa-solid fa-whiskey-glass"></i> Un <strong>whiskey</strong> irlandese in assaggio per approfondire distillazione e territorio</li>
                         <li><i class="fa-solid fa-utensils"></i> Apericena con assaggi in abbinamento</li>
                     </ul>
 
                     <p><strong>Quota di partecipazione:</strong> €35,00 (Posti limitati)</p>
                     <p><strong>Per info:</strong> info@italianbeerschool.it</p>
 
-                    <div class="gift-button-container">
+                    <div class="gift-section-wrapper">
                         <a href="biglietto.natale.auguri.birra.irlandese.whiskey.firenze.ibs.calici.pdf" download class="gift-btn">
                             <i class="fa-solid fa-gift"></i> Scarica il Biglietto Regalo!
                         </a>
+
+                        <div class="print-instructions">
+                            <p class="print-instructions-title">Come stampare il biglietto regalo</p>
+                            <ul>
+                                <li><strong>Formato:</strong> Foglio A4 in orientamento <strong>Orizzontale</strong>.</li>
+                                <li><strong>Fronte/retro:</strong> Seleziona <strong>Stampa fronte/retro → Capovolgi sul lato corto</strong> (o <em>Rilegatura sul lato corto</em>).</li>
+                                <li><strong>Piega:</strong> Piega il foglio a metà lungo il lato corto per ottenere il biglietto.</li>
+                            </ul>
+                        </div>
                     </div>
 
                     <div class="mobile-buy-bottom">
